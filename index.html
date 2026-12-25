@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAFAFA" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('beary_theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'system';
+          var isDark =
+            theme === 'dark' ||
+            (theme === 'system' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', isDark ? '#09090B' : '#FAFAFA');
+          }
+        } catch (e) {
+          // Ignore storage or matchMedia access errors
+        }
+      })();
+    </script>
+    <meta
+      name="description"
+      content="Fast, offline-ready client-side dictionary and translator between Beary, Kannada, and English. Zero tracking, instant search across 15,827 words."
+    />
+    <meta property="og:title" content="Beary Word Translator — Beary · Kannada · English" />
+    <meta
+      property="og:description"
+      content="Instant, offline-capable dictionary translating between Beary, Kannada, and English."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Beary Word Translator — Beary · Kannada · English</title>
+  </head>
+  <body class="bg-[#FAFAFA] text-zinc-900 antialiased transition-colors duration-200 selection:bg-emerald-500/20 selection:text-emerald-900 dark:bg-[#09090B] dark:text-zinc-100 dark:selection:bg-emerald-500/25 dark:selection:text-emerald-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
