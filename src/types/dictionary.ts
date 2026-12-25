@@ -91,7 +91,7 @@ export const SAMPLE_QUERIES: SampleQuery[] = [
   {
     term: 'Friend',
     lang: 'English',
-    hint: 'ಚಂಙ(ಞಾ)ಯಿ',
+    hint: 'ದೋಸ್ತ್',
     recommendedMode: 'english',
     isKannada: false,
   },

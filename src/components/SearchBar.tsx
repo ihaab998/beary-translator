@@ -36,6 +36,8 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(
 
         <input
           ref={ref}
+          id="translator-search"
+          name="query"
           type="text"
           value={value}
           onChange={(e) => onChange(e.target.value)}

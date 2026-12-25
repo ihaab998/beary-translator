@@ -4,7 +4,11 @@ import { HelpCircle } from 'lucide-react';
 import { ModeSelector } from './components/ModeSelector';
 import { SearchBar } from './components/SearchBar';
 import { ResultCard } from './components/ResultCard';
-import { InitialState, NoMatchesState } from './components/EmptyState';
+import {
+  InitialState,
+  MultiWordHintBanner,
+  NoMatchesState,
+} from './components/EmptyState';
 import { StatusPill } from './components/StatusPill';
 import { LanguageToggle } from './components/LanguageToggle';
 import { ThemeToggle } from './components/ThemeToggle';
@@ -294,6 +298,17 @@ export function App() {
               />
             ) : results.length > 0 ? (
               <>
+                {trimmedQuery.split(/\s+/).filter(Boolean).length >= 3 && (
+                  <MultiWordHintBanner
+                    query={trimmedQuery}
+                    uiLang={uiLang}
+                    onSelectWord={(word) => {
+                      setQuery(word);
+                      inputRef.current?.focus();
+                    }}
+                  />
+                )}
+
                 <div
                   className={`mb-3 flex items-center justify-between px-1 text-[12px] text-zinc-500 ${isKn ? 'font-kannada' : ''
                     }`}

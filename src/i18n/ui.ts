@@ -74,6 +74,7 @@ export interface UiStrings {
       after: string;
     };
     multiWordHint: string;
+    partialMultiWordHint: string;
     multiWordAria: string;
     tryMode: (modeLabel: string) => string;
     clearSearch: string;
@@ -192,6 +193,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
       }),
       multiWordHint:
         'Beary Word Translator currently supports single words and short phrases. Try searching one word at a time.',
+      partialMultiWordHint:
+        'Showing partial matches. For best results, search one word at a time:',
       multiWordAria: 'Search an individual word',
       tryMode: (modeLabel) => `Try ${modeLabel}`,
       clearSearch: 'Clear search',
@@ -332,6 +335,8 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
       }),
       multiWordHint:
         'ಬ್ಯಾರಿ ಪದ ಅನುವಾದಕವು ಸದ್ಯಕ್ಕೆ ಒಂದೇ ಪದಗಳು ಮತ್ತು ಸಣ್ಣ ಪದಗುಚ್ಛಗಳನ್ನು ಮಾತ್ರ ಬೆಂಬಲಿಸುತ್ತದೆ. ದಯವಿಟ್ಟು ಒಮ್ಮೆಗೆ ಒಂದು ಪದವನ್ನು ಹುಡುಕಿ.',
+      partialMultiWordHint:
+        'ಭಾಗಶಃ ಫಲಿತಾಂಶಗಳನ್ನು ತೋರಿಸಲಾಗುತ್ತಿದೆ. ಉತ್ತಮ ಫಲಿತಾಂಶಕ್ಕಾಗಿ ಒಮ್ಮೆಗೆ ಒಂದು ಪದವನ್ನು ಹುಡುಕಿ:',
       multiWordAria: 'ಒಂದೊಂದು ಪದವನ್ನು ಹುಡುಕಿ',
       tryMode: (modeLabel) => `${modeLabel} ಪ್ರಯತ್ನಿಸಿ`,
       clearSearch: 'ತೆರವುಗೊಳಿಸಿ',

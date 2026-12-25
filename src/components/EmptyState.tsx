@@ -33,7 +33,7 @@ export function InitialState({ uiLang, onSelectSample }: InitialStateProps) {
       </p>
       <div
         data-tour="sample-words"
-        className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 sm:pb-0"
+        className="no-scrollbar -mx-4 flex scroll-px-4 snap-x snap-mandatory gap-2.5 overflow-x-auto pl-4 pr-4 pb-1 sm:mx-0 sm:grid sm:scroll-px-0 sm:grid-cols-5 sm:overflow-visible sm:px-0 sm:pb-0"
       >
         {SAMPLE_QUERIES.map((sample) => (
           <button
@@ -87,6 +87,56 @@ function extractUniqueWords(query: string): string[] {
     }
   }
   return words;
+}
+
+interface MultiWordHintBannerProps {
+  query: string;
+  uiLang: UiLang;
+  onSelectWord: (word: string) => void;
+}
+
+export function MultiWordHintBanner({
+  query,
+  uiLang,
+  onSelectWord,
+}: MultiWordHintBannerProps) {
+  const emptyCopy = UI_STRINGS[uiLang].empty;
+  const isKn = uiLang === 'kn';
+  const wordChips = extractUniqueWords(query).slice(0, MAX_WORD_CHIPS);
+
+  if (wordChips.length < 3) return null;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+      className={`mb-3 rounded-2xl border border-zinc-200/80 bg-white/90 px-4 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.03)] backdrop-blur-md transition-colors duration-200 dark:border-white/[0.08] dark:bg-white/[0.03] dark:shadow-none ${
+        isKn ? 'font-kannada' : ''
+      }`}
+    >
+      <p className="text-[12.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {emptyCopy.partialMultiWordHint}
+      </p>
+      <div
+        className="mt-2.5 flex flex-wrap gap-2"
+        aria-label={emptyCopy.multiWordAria}
+      >
+        {wordChips.map((word) => (
+          <button
+            key={word.toLowerCase()}
+            type="button"
+            onClick={() => onSelectWord(word)}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-zinc-200/90 bg-zinc-50 px-3.5 py-2 text-[13px] font-medium text-zinc-800 transition-all duration-150 hover:border-emerald-600/35 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600/40 active:scale-95 dark:border-white/[0.1] dark:bg-white/[0.04] dark:text-zinc-200 dark:hover:border-emerald-400/35 dark:hover:bg-emerald-400/[0.1] dark:hover:text-emerald-200 dark:focus-visible:ring-emerald-400/50 ${
+              KANNADA_RE.test(word) ? 'font-kannada' : 'font-sans'
+            }`}
+          >
+            {word}
+          </button>
+        ))}
+      </div>
+    </motion.div>
+  );
 }
 
 interface NoMatchesStateProps {
