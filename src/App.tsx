@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { HelpCircle } from 'lucide-react';
 import { ModeSelector } from './components/ModeSelector';
@@ -63,6 +63,7 @@ export function App() {
   const [isTourOpen, setIsTourOpen] = useState(false);
   const [tourStepIndex, setTourStepIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const resultsRef = useRef<HTMLElement>(null);
   const { preference: themePreference, cycleTheme } = useTheme();
 
   const copy = UI_STRINGS[uiLang];
@@ -79,6 +80,7 @@ export function App() {
     durationMs,
     isSearching,
     settledQuery,
+    flushSearch,
     retry,
   } = useDictionarySearch(query, mode);
 
@@ -135,6 +137,39 @@ export function App() {
     setQuery('');
     inputRef.current?.focus();
   }, []);
+
+  const handleSearchSubmit = useCallback(
+    (event: FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+
+      if (!query.trim()) {
+        inputRef.current?.focus();
+        return;
+      }
+
+      flushSearch(query);
+
+      // Release focus synchronously to dismiss mobile keyboards and let laptop keys scroll results
+      inputRef.current?.blur();
+      if (
+        document.activeElement instanceof HTMLElement &&
+        event.currentTarget.contains(document.activeElement)
+      ) {
+        document.activeElement.blur();
+      }
+
+      const resultsEl = resultsRef.current;
+      if (resultsEl) {
+        const rect = resultsEl.getBoundingClientRect();
+        const viewportHeight =
+          window.innerHeight || document.documentElement.clientHeight;
+        if (rect.top < 0 || rect.top > viewportHeight - 120) {
+          resultsEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    },
+    [query, flushSearch],
+  );
 
   const handleSelectSample = useCallback((sample: SampleQuery) => {
     setMode(sample.recommendedMode);
@@ -257,14 +292,16 @@ export function App() {
               isLoading={status !== 'ready' && status !== 'error'}
               onChange={setQuery}
               onClear={handleClear}
+              onSubmit={handleSearchSubmit}
             />
           </section>
 
           {/* Results area */}
           <section
+            ref={resultsRef}
             aria-label={isKn ? 'ಅನುವಾದ ಫಲಿತಾಂಶಗಳು' : 'Translation results'}
             aria-live="polite"
-            className="mt-6 flex-1"
+            className="mt-6 flex-1 scroll-mt-4"
           >
             {!trimmedQuery ? (
               <InitialState

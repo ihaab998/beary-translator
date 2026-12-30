@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'beary-shell-v5';
-const ASSETS_CACHE = 'beary-assets-v5';
+const SHELL_CACHE = 'beary-shell-v6';
+const ASSETS_CACHE = 'beary-assets-v6';
 const DICT_CACHE = 'beary-dict-v5';
 const FONT_CACHE = 'beary-fonts-v5';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, DICT_CACHE, FONT_CACHE]);

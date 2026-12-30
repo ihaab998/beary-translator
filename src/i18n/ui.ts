@@ -39,6 +39,7 @@ export interface UiStrings {
   modes: Record<SearchMode, LocalizedModeCopy>;
   search: {
     clearAria: string;
+    submitAria: string;
   };
   samples: {
     heading: string;
@@ -153,6 +154,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     },
     search: {
       clearAria: 'Clear search',
+      submitAria: 'Search',
     },
     samples: {
       heading: 'Try a word',
@@ -295,6 +297,7 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
     },
     search: {
       clearAria: 'ಹುಡುಕಾಟ ತೆರವುಗೊಳಿಸಿ',
+      submitAria: 'ಹುಡುಕಿ',
     },
     samples: {
       heading: 'ಒಂದು ಪದ ಪ್ರಯತ್ನಿಸಿ',

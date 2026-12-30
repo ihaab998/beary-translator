@@ -21,6 +21,7 @@ interface DictionarySearchState {
   isSearching: boolean;
   settledQuery: string;
   settledMode: SearchMode;
+  flushSearch: (overrideQuery?: string) => void;
   retry: () => void;
 }
 
@@ -43,6 +44,10 @@ export function useDictionarySearch(
 
   const workerRef = useRef<Worker | null>(null);
   const queryIdRef = useRef<number>(0);
+  const settledRef = useRef<{ query: string; mode: SearchMode }>({
+    query: '',
+    mode,
+  });
   const latestInputRef = useRef<{ query: string; mode: SearchMode }>({
     query,
     mode,
@@ -82,6 +87,7 @@ export function useDictionarySearch(
 
       if (msg.type === 'results') {
         if (msg.queryId !== queryIdRef.current) return;
+        settledRef.current = { query: msg.query, mode: msg.mode };
         setResults(msg.results);
         setTotal(msg.total);
         setDetectedScript(msg.detectedScript);
@@ -129,6 +135,7 @@ export function useDictionarySearch(
     const nextId = ++queryIdRef.current;
 
     if (!trimmed) {
+      settledRef.current = { query: '', mode };
       setResults([]);
       setTotal(0);
       setDetectedScript(null);
@@ -152,6 +159,33 @@ export function useDictionarySearch(
     worker.postMessage(searchMsg);
   }, [query, mode]);
 
+  // Immediately dispatches the latest search (no debounce exists today; safe if already settled)
+  const flushSearch = useCallback((overrideQuery?: string) => {
+    const current = latestInputRef.current;
+    const targetQuery = overrideQuery ?? current.query;
+    if (!targetQuery.trim()) return;
+
+    if (
+      settledRef.current.query === targetQuery &&
+      settledRef.current.mode === current.mode
+    ) {
+      return;
+    }
+
+    const worker = workerRef.current;
+    if (!worker) return;
+
+    const nextId = ++queryIdRef.current;
+    setIsSearching(true);
+    const searchMsg: WorkerRequest = {
+      type: 'search',
+      query: targetQuery,
+      mode: current.mode,
+      queryId: nextId,
+    };
+    worker.postMessage(searchMsg);
+  }, []);
+
   const retry = useCallback(() => {
     setStatus('loading-cache');
     setErrorMessage(null);
@@ -170,6 +204,7 @@ export function useDictionarySearch(
     isSearching,
     settledQuery,
     settledMode,
+    flushSearch,
     retry,
   };
 }
