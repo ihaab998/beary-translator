@@ -61,6 +61,12 @@ export interface UiStrings {
     copied: string;
     copyAria: (word: string) => string;
     copiedAria: (word: string) => string;
+    speakBearyAria: string;
+    speakBearyTitle: string;
+    stopSpeechAria: string;
+    stopSpeechTitle: string;
+    noKannadaVoiceTitle: string;
+    loadingVoiceTitle: string;
     posNoun: string;
     posVerb: string;
   };
@@ -179,6 +185,13 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
       copied: 'Copied',
       copyAria: (word) => `Copy ${word}`,
       copiedAria: (word) => `Copied ${word}`,
+      speakBearyAria: 'Read Beary word aloud (Kannada voice)',
+      speakBearyTitle: 'Read Beary word aloud (Kannada voice)',
+      stopSpeechAria: 'Stop reading Beary word',
+      stopSpeechTitle: 'Stop reading',
+      noKannadaVoiceTitle:
+        "Kannada voice isn't available in this browser — try Microsoft Edge or Chrome on Android",
+      loadingVoiceTitle: 'Checking available voices…',
       posNoun: 'Noun',
       posVerb: 'Verb',
     },
@@ -321,6 +334,13 @@ export const UI_STRINGS: Record<UiLang, UiStrings> = {
       copied: 'ಕಾಪಿಯಾಗಿದೆ',
       copyAria: (word) => `${word} ಕಾಪಿ ಮಾಡಿ`,
       copiedAria: (word) => `${word} ಕಾಪಿಯಾಗಿದೆ`,
+      speakBearyAria: 'ಬ್ಯಾರಿ ಪದವನ್ನು ಕೇಳಿ (ಕನ್ನಡ ಧ್ವನಿ)',
+      speakBearyTitle: 'ಬ್ಯಾರಿ ಪದವನ್ನು ಕೇಳಿ (ಕನ್ನಡ ಧ್ವನಿ)',
+      stopSpeechAria: 'ಬ್ಯಾರಿ ಪದ ಓದುವುದನ್ನು ನಿಲ್ಲಿಸಿ',
+      stopSpeechTitle: 'ಓದುವುದನ್ನು ನಿಲ್ಲಿಸಿ',
+      noKannadaVoiceTitle:
+        'ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ — Microsoft Edge ಅಥವಾ Android ನಲ್ಲಿ Chrome ಪ್ರಯತ್ನಿಸಿ',
+      loadingVoiceTitle: 'ಧ್ವನಿಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…',
       posNoun: 'ನಾಮಪದ',
       posVerb: 'ಕ್ರಿಯಾಪದ',
     },

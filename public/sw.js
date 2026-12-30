@@ -1,7 +1,7 @@
-const SHELL_CACHE = 'beary-shell-v1';
-const ASSETS_CACHE = 'beary-assets-v1';
-const DICT_CACHE = 'beary-dict-v1';
-const FONT_CACHE = 'beary-fonts-v1';
+const SHELL_CACHE = 'beary-shell-v5';
+const ASSETS_CACHE = 'beary-assets-v5';
+const DICT_CACHE = 'beary-dict-v5';
+const FONT_CACHE = 'beary-fonts-v5';
 const ACTIVE_CACHES = new Set([SHELL_CACHE, ASSETS_CACHE, DICT_CACHE, FONT_CACHE]);
 
 const PRECACHE_URLS = ['/', '/index.html', '/favicon.svg'];
@@ -104,7 +104,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Dictionary file: stale-while-revalidate (IndexedDB remains the worker's instant store)
-  if (url.pathname === '/dict.min.json') {
+  if (url.pathname === '/dict.v5.min.json') {
     event.respondWith(
       caches.open(DICT_CACHE).then(async (cache) => {
         const cached = await cache.match(request);
