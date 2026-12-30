@@ -14,7 +14,6 @@ import { LanguageToggle } from './components/LanguageToggle';
 import { ThemeToggle } from './components/ThemeToggle';
 import { SpotlightTour } from './components/SpotlightTour';
 import { useDictionarySearch } from './hooks/useDictionarySearch';
-import { useKannadaSpeech } from './hooks/useKannadaSpeech';
 import { useTheme } from './hooks/useTheme';
 import { UI_STRINGS, type UiLang } from './i18n/ui';
 import type { SampleQuery, SearchMode } from './types/dictionary';
@@ -65,12 +64,6 @@ export function App() {
   const [tourStepIndex, setTourStepIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const { preference: themePreference, cycleTheme } = useTheme();
-  const {
-    availability: speechAvailability,
-    speakingId,
-    toggleSpeak,
-    stop: stopSpeech,
-  } = useKannadaSpeech();
 
   const copy = UI_STRINGS[uiLang];
   const isKn = uiLang === 'kn';
@@ -97,11 +90,6 @@ export function App() {
     document.documentElement.lang = copy.htmlLang;
     document.title = copy.pageTitle;
   }, [copy.htmlLang, copy.pageTitle]);
-
-  // Cancel active speech when query or mode changes or when the walkthrough tour opens
-  useEffect(() => {
-    stopSpeech();
-  }, [trimmedQuery, mode, isTourOpen, stopSpeech]);
 
   // Auto-start the interactive tour once on first visit after initial layout settles
   useEffect(() => {
@@ -361,9 +349,6 @@ export function App() {
                       entry={entry}
                       index={idx}
                       uiLang={uiLang}
-                      speechAvailability={speechAvailability}
-                      isSpeaking={speakingId === entry.i}
-                      onToggleSpeak={toggleSpeak}
                       onSynonymClick={handleSynonymClick}
                     />
                   ))}
